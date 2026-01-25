@@ -3,3 +3,5 @@ vim.api.nvim_create_autocmd("User", {
 		vim.opt.showtabline = 1
 	end,
 })
+
+vim.opt.clipboard = ""

@@ -83,8 +83,8 @@ vim.keymap.set("n", "<leader>p", [["_dP]])
 vim.keymap.set("x", "<leader>P", '"+P')
 vim.keymap.set("n", "<leader>P", '"+P')
 
-vim.keymap.set({ "n", "v" }, "<leader>y", '"+y')
 -- vim.keymap.set("n", "<leader>Y", "\"+y")
+vim.keymap.set({ "n", "v" }, "<leader>y", '"+y')
 
 -- Navigate Through Current File -
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
@@ -160,3 +160,4 @@ keymap("n", "<leader>cp", ":cp<CR>", opts)
 keymap("n", "<leader>ff", ":lua vim.lsp.buf.format()<CR>", { noremap = true, silent = true })
 
 vim.keymap.set("n", "<leader>d", ":bd<CR>")
+vim.opt.clipboard = ""

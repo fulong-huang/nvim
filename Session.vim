@@ -11,11 +11,11 @@ if expand('%') == '' && !&modified && line('$') <= 1 && getline(1) == ''
 endif
 let s:shortmess_save = &shortmess
 set shortmess+=aoO
-badd +7 init.lua
-badd +1 ~/.config/nvim_save/lua/plugins/harpoon.lua
-badd +1 lua/plugins/harpoons.lua
-badd +129 ~/.config/nvim_save/lua/config/keymaps.lua
-badd +137 lua/config/keymaps.lua
+badd +1 ~/.config/nvim
+badd +9 lua/plugins/disabled.lua
+badd +34 lua/plugins/misc.lua
+badd +79 lua/config/keymaps.lua
+badd +8 init.lua
 argglobal
 %argdel
 $argadd ~/.config/nvim
@@ -38,6 +38,7 @@ set winminwidth=0
 set winwidth=1
 wincmd =
 argglobal
+balt lua/plugins/misc.lua
 setlocal foldmethod=expr
 setlocal foldexpr=v:lua.vim.lsp.foldexpr()
 setlocal foldmarker={{{,}}}
@@ -46,19 +47,20 @@ setlocal foldlevel=99
 setlocal foldminlines=1
 setlocal foldnestmax=20
 setlocal foldenable
-let s:l = 137 - ((23 * winheight(0) + 23) / 47)
+let s:l = 79 - ((20 * winheight(0) + 24) / 48)
 if s:l < 1 | let s:l = 1 | endif
 keepjumps exe s:l
 normal! zt
-keepjumps 137
+keepjumps 79
 normal! 0
 lcd ~/.config/nvim
 wincmd w
 argglobal
-if bufexists(fnamemodify("~/.config/nvim_save/lua/config/keymaps.lua", ":p")) | buffer ~/.config/nvim_save/lua/config/keymaps.lua | else | edit ~/.config/nvim_save/lua/config/keymaps.lua | endif
+if bufexists(fnamemodify("~/.config/nvim/init.lua", ":p")) | buffer ~/.config/nvim/init.lua | else | edit ~/.config/nvim/init.lua | endif
 if &buftype ==# 'terminal'
-  silent file ~/.config/nvim_save/lua/config/keymaps.lua
+  silent file ~/.config/nvim/init.lua
 endif
+balt ~/.config/nvim/lua/config/keymaps.lua
 setlocal foldmethod=expr
 setlocal foldexpr=v:lua.vim.lsp.foldexpr()
 setlocal foldmarker={{{,}}}
@@ -67,14 +69,15 @@ setlocal foldlevel=99
 setlocal foldminlines=1
 setlocal foldnestmax=20
 setlocal foldenable
-let s:l = 129 - ((23 * winheight(0) + 23) / 47)
+let s:l = 8 - ((7 * winheight(0) + 24) / 48)
 if s:l < 1 | let s:l = 1 | endif
 keepjumps exe s:l
 normal! zt
-keepjumps 129
-normal! 0
+keepjumps 8
+normal! 08|
 lcd ~/.config/nvim
 wincmd w
+2wincmd w
 wincmd =
 tabnext 1
 if exists('s:wipebuf') && len(win_findbuf(s:wipebuf)) == 0 && getbufvar(s:wipebuf, '&buftype') isnot# 'terminal'
